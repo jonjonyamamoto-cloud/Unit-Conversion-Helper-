@@ -10,8 +10,6 @@ Date: December 02 2026
 """
  Takes user input for the type of unit then the beggining unit then the value then the result unit and returns them.
 """
-from unittest import result
-
 
 def user_input():
 
