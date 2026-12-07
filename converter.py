@@ -10,9 +10,6 @@ Date: December 02 2026
 """
   Checks if the user input is a valid number and prompts the user to enter a valid number if it is not
 """
-from numpy import rint
-
-
 def _prompt_for_value():
     while True:
         try:
