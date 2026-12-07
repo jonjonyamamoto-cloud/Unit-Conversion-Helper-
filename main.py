@@ -9,9 +9,7 @@ Date: December 02 2026
 """
 def main():
   
-  if not hasattr(start, "has_run"):
-        print("Welcome to the Unit Converter!")
-        start.has_run = True
+  print("Welcome to the Unit Converter!")
   while True:
       print(convert_units(*user_input()))
       continue_prompt = input("Would you like to convert another unit? (y/n): ")
