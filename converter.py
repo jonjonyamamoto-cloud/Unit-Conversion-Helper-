@@ -11,6 +11,14 @@ Date: December 02 2026
  Takes user input for the type of unit then the beggining unit then the value then the result unit and returns them.
 """
 
+def _prompt_for_value():
+    while True:
+        try:
+            return float(input("What is the value you would like to convert? "))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+
 def user_input():
 
     type =input("What type of unit would you like to convert Length(L), Mass(M), or Temperature(T)? ")
@@ -22,10 +30,9 @@ def user_input():
         while Beginning_unit != "I" and Beginning_unit != "F" and Beginning_unit != "Y" and Beginning_unit != "MI" and Beginning_unit != "MM" and Beginning_unit != "CM" and Beginning_unit != "M" and Beginning_unit != "KM":
             print("Invalid input. Please enter I, F, Y, MI, MM, CM, M, or KM.")
             Beginning_unit = input("What is the beginning unit? (inches(I), feet(F), yards(Y), miles(MI), millimeters(MM), centimeters(CM), meters(M), kilometers(KM)) ")
-        value = float(input("What is the value you would like to convert? "))
-        while value.is_integer() and value < 0:
-                print("Invalid input. Please enter a positive value.")
-                value = float(input("What is the value you would like to convert? "))
+
+        value = _prompt_for_value()
+
         result_unit = input("What is the result unit? (inches(I), feet(F), yards(Y), miles(MI), millimeters(MM), centimeters(CM), meters(M), kilometers(KM)) ")
         while result_unit != "I" and result_unit != "F" and result_unit != "Y" and result_unit != "MI" and result_unit != "MM" and result_unit != "CM" and result_unit != "M" and result_unit != "KM":
             print("Invalid input. Please enter I, F, Y, MI, MM, CM, M, or KM.")
@@ -35,10 +42,8 @@ def user_input():
         while Beginning_unit != "O" and Beginning_unit != "P" and Beginning_unit != "T" and Beginning_unit != "MG" and Beginning_unit != "G" and Beginning_unit != "KG":
             print("Invalid input. Please enter O, P, T, MG, G, or KG.")
             Beginning_unit = input("What is the beginning unit? (ounces(O), pounds(P), tons(T), milligrams(MG), grams(G), kilograms(KG)) ")
-        value = float(input("What is the value you would like to convert? "))
-        while value.is_integer() and value < 0:
-            print("Invalid input. Please enter a positive value.")
-            value = float(input("What is the value you would like to convert? "))
+        value = _prompt_for_value()
+
         result_unit = input("What is the result unit? (ounces(O), pounds(P), tons(T), milligrams(MG), grams(G), kilograms(KG)) ")
         while result_unit != "O" and result_unit != "P" and result_unit != "T" and result_unit != "MG" and result_unit != "G" and result_unit != "KG":
             print("Invalid input. Please enter O, P, T, MG, G, or KG.")
@@ -48,10 +53,9 @@ def user_input():
         while Beginning_unit != "C" and Beginning_unit != "F" and Beginning_unit != "K":
             print("Invalid input. Please enter C, F, or K.")
             Beginning_unit = input("What is the beginning unit? (Celsius(C), Fahrenheit(F), Kelvin(K)) ")
-        value = float(input("What is the value you would like to convert? "))
-        while value.is_integer() and value < 0:
-                print("Invalid input. Please enter a positive value.")
-                value = float(input("What is the value you would like to convert? "))
+
+        value = _prompt_for_value()
+
         result_unit = input("What is the result unit? (Celsius(C), Fahrenheit(F), Kelvin(K)) ")
         while result_unit != "C" and result_unit != "F" and result_unit != "K":
             print("Invalid input. Please enter C, F, or K.")
@@ -279,4 +283,6 @@ def convert_units(type, value, Beginning_unit, result_unit):
                 result = (value - 273.15) * 9/5 + 32
         if Beginning_unit == result_unit:
             result = value 
+
     return "Your result is: " + str(result) + " " + result_unit
+
