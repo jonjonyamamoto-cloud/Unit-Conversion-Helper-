@@ -15,6 +15,8 @@ def main():
       if continue_prompt.lower() != 'y':
           print("Thank you for using the Unit Converter!")
           break
+      else:
+        print("\n")
   
 
 if __name__ == "__main__":

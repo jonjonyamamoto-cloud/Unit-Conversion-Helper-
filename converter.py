@@ -26,7 +26,7 @@ def user_input():
     while type.lower() != "l" and type.lower() != "m" and type.lower() != "t":
         print("Invalid input. Please enter L, M, or T.")
         type = input("What type of unit would you like to convert Length(L), Mass(M), or Temperature(T)? ")
-    if type == "L":
+    if type.upper() == "L":
         Beginning_unit = input("What is the beginning unit? (inches(I), feet(F), yards(Y), miles(MI), millimeters(MM), centimeters(CM), meters(M), kilometers(KM)) ")
         while Beginning_unit.lower() != "i" and Beginning_unit.lower() != "f" and Beginning_unit.lower() != "y" and Beginning_unit.lower() != "mi" and Beginning_unit.lower() != "mm" and Beginning_unit.lower() != "cm" and Beginning_unit.lower() != "m" and Beginning_unit.lower() != "km":
             print("Invalid input. Please enter I, F, Y, MI, MM, CM, M, or KM.")
@@ -38,7 +38,7 @@ def user_input():
         while result_unit.lower() != "i" and result_unit.lower() != "f" and result_unit.lower() != "y" and result_unit.lower() != "mi" and result_unit.lower() != "mm" and result_unit.lower() != "cm" and result_unit.lower() != "m" and result_unit.lower() != "km":
             print("Invalid input. Please enter I, F, Y, MI, MM, CM, M, or KM.")
             result_unit = input("What is the result unit? (inches(I), feet(F), yards(Y), miles(MI), millimeters(MM), centimeters(CM), meters(M), kilometers(KM)) ")
-    if type == "M":
+    if type.upper() == "M":
         Beginning_unit = input("What is the beginning unit? (ounces(O), pounds(P), tons(T), milligrams(MG), grams(G), kilograms(KG)) ")
         while Beginning_unit.lower() != "o" and Beginning_unit.lower() != "p" and Beginning_unit.lower() != "t" and Beginning_unit.lower() != "mg" and Beginning_unit.lower() != "g" and Beginning_unit.lower() != "kg":
             print("Invalid input. Please enter O, P, T, MG, G, or KG.")
@@ -49,7 +49,7 @@ def user_input():
         while result_unit.lower() != "o" and result_unit.lower() != "p" and result_unit.lower() != "t" and result_unit.lower() != "mg" and result_unit.lower() != "g" and result_unit.lower() != "kg":
             print("Invalid input. Please enter O, P, T, MG, G, or KG.")
             result_unit = input("What is the result unit? (ounces(O), pounds(P), tons(T), milligrams(MG), grams(G), kilograms(KG)) ")
-    if type == "T":
+    if type.upper() == "T":
         Beginning_unit = input("What is the beginning unit? (Celsius(C), Fahrenheit(F), Kelvin(K)) ")
         while Beginning_unit.lower() != "c" and Beginning_unit.lower() != "f" and Beginning_unit.lower() != "k":
             print("Invalid input. Please enter C, F, or K.")
@@ -74,6 +74,10 @@ result_unit: The unit to convert to
 returns the converted value.
 """
 def convert_units(type, value, Beginning_unit, result_unit):
+    result = 0
+    type = type.upper()
+    Beginning_unit = Beginning_unit.upper()
+    result_unit = result_unit.upper()
     if type == "L":
         if Beginning_unit == "I":
             if result_unit == "F":
