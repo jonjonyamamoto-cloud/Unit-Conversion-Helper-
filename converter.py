@@ -8,9 +8,8 @@ Date: December 02 2026
 
 
 """
- Takes user input for the type of unit then the beggining unit then the value then the result unit and returns them.
+  Checks if the user input is a valid number and prompts the user to enter a valid number if it is not
 """
-
 def _prompt_for_value():
     while True:
         try:
@@ -18,7 +17,9 @@ def _prompt_for_value():
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
-
+"""
+ Takes user input for the type of unit then the beggining unit then the value then the result unit and returns them.
+"""
 def user_input():
 
     type =input("What type of unit would you like to convert Length(L), Mass(M), or Temperature(T)? ")
